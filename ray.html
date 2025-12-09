@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raymond Tolentino</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Courier New', monospace;
+      background: #000;
+      color: #00ff00;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.8);
+      padding: 10px 0;
+      border-bottom: 1px solid #00ff00;
+      z-index: 1000;
+      text-align: center;
+    }
+    header a {
+      margin: 0 15px;
+      font-size: 18px;
+      color: #00ff00;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    header a:hover { color: #00ffff; }
+
+    .section { padding: 120px 20px 40px; min-height: 100vh; text-align: center; }
+
+    .profile-img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border: 2px solid #00ff00;
+      box-shadow: 0 0 10px #00ff00;
+      margin-bottom: 20px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.8);
+      border: 1px solid #00ff00;
+      width: 250px;
+      height: 150px;
+      cursor: pointer;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00 inset;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      color: #00ff00;
+      font-family: 'Courier New', monospace;
+    }
+    .card:hover {
+      background: rgba(0,0,0,1);
+      box-shadow: 0 0 20px #00ff00, 0 0 40px #00ff00 inset;
+    }
+
+    .btn-matrix {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 30px;
+      color: #00ff00;
+      border: 2px solid #00ff00;
+      border-radius: 8px;
+      font-size: 18px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00;
+    }
+    .btn-matrix:hover {
+      background: #00ff00;
+      color: #000;
+      box-shadow: 0 0 20px #00ff00, 0 0 40px #00ff00 inset;
+      transform: translateY(-5px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid #00ff00;
+      text-shadow: 0 0 5px #00ff00;
+    }
+
+    @media (max-width:600px) {
+      .cards { flex-direction: column; align-items: center; }
+      .card { width: 90%; height: 150px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#home" id="nav-home"></a>
+    <a href="#gallery" id="nav-gallery"></a>
+    <a href="#projects" id="nav-projects"></a>
+    <a href="#about">About Me</a>
+    <a href="#contact" id="nav-contact"></a>
+  </nav>
+</header>
+
+<div id="home" class="section">
+  <img src="ff.jpg" alt="Profile" class="profile-img">
+  <h1 id="home-title"></h1>
+  <p id="home-subtitle"></p>
+  <a href="#projects" class="btn-matrix" id="home-btn"></a>
+</div>
+
+<div id="gallery" class="section">
+  <h2 id="gallery-title"></h2>
+  <div class="cards">
+    <div class="card">
+      <img src="v.jpg" alt="Gallery image V" style="width:100%; height:100%; object-fit:cover; border-radius:6px;">
+    </div>
+    <div class="card">
+      <img src="b.jpg" alt="Gallery image B" style="width:100%; height:100%; object-fit:cover; border-radius:6px;">
+    </div>
+  </div>
+</div>
+
+<div id="projects" class="section">
+  <h2 id="projects-title"></h2>
+  <div class="cards">
+    <div class="card" onclick="location.href='story.html'">STORY OF THE BOOK</div>
+    <div class="card" onclick="location.href='bangus.html'">BANGUS RECIPE</div>
+    <div class="card" onclick="location.href='manok.html'">ADOBONG MANOK ORDER FORM</div>
+  </div>
+</div>
+
+<!-- About Me is static -->
+<div id="about" class="section">
+  <h2>About Me</h2>
+  <p>Name: Raymond Tolentino</p>
+  <p>Age: 18</p>
+  <p>Hello! I am Raymond Tolentino, an 18-year-old from Bubug, Occidental Mindoro. I dream of becoming a seaman because I want to travel the world, experience new cultures, and create a better future for my family. I enjoy playing mobile games and love basketball, which keeps me active and motivated. I am hardworking, determined, and always striving to learn new skills to achieve my goals. Even though I am young, I strongly believe that with focus and perseverance, I can succeed in life.</p>
+</div>
+
+<div id="contact" class="section">
+  <h2 id="contact-title"></h2>
+  <p id="contact-phone"></p>
+  <p id="contact-email"></p>
+</div>
+
+<footer id="footer-text"></footer>
+
+<script>
+function typeText(id, text, speed=50) {
+  const container = document.getElementById(id);
+  let i = 0;
+  function type() {
+    if(i < text.length){
+      container.textContent += text[i];
+      i++;
+      setTimeout(type, speed);
+    }
+  }
+  type();
+}
+
+window.onload = function() {
+  // Header nav
+  typeText('nav-home', "Home");
+  typeText('nav-gallery', "Gallery");
+  typeText('nav-projects', "Projects");
+  typeText('nav-contact', "Contact");
+
+  // Home
+  typeText('home-title', "Welcome to Raymond's Website");
+  typeText('home-subtitle', "Enter the digital world...");
+  typeText('home-btn', "See My Work");
+
+  // Gallery
+  typeText('gallery-title', "Gallery");
+
+  // Projects
+  typeText('projects-title', "Projects");
+
+  // Contact
+  typeText('contact-title', "Contact");
+  typeText('contact-phone', "Phone: 09460822627");
+  typeText('contact-email', "Email: raymondtoletino41@gmail.com");
+
+  // Footer
+  typeText('footer-text', "© 2025 Raymond Tolentino");
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Story in the Book - Hacker Style</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Courier New', monospace;
+      background-color: #000;
+      color: #00ff00;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 30px;
+      background: rgba(0,0,0,0.85);
+      border: 2px solid #00ff00;
+      border-radius: 12px;
+      box-shadow: 0 0 20px #00ff00, inset 0 0 10px #00ff00;
+    }
+
+    .text-content {
+      flex: 1;
+      padding-right: 20px;
+    }
+
+    h1, h2 {
+      text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+      margin: 0 0 20px 0;
+    }
+
+    h1 { font-size: 3rem; }
+    h2 { font-size: 2rem; margin-top: 20px; }
+
+    p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      margin: 15px 0;
+    }
+
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 10px;
+      border: 2px solid #00ff00;
+      box-shadow: 0 0 15px #00ff00;
+      flex-shrink: 0;
+      margin-left: 20px;
+    }
+
+    hr {
+      border: 1px solid #00ff00;
+      margin: 20px 0;
+    }
+
+    @media (max-width:900px){
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .text-content {
+        padding-right: 0;
+      }
+      .profile-pic {
+        margin: 20px 0 0 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="text-content">
+    <h1>The Story in the Book</h1>
+    <hr>
+    <h2>Chapter 1</h2>
+    <p>
+      Molly had been staring out of her window for about an hour now. On her desk, lying between the copies of 
+      <i>Nature</i>, <i>New Scientist</i>, and all the other scientific journals her work had appeared in, 
+      was a well-thumbed copy of <cite>On The Road</cite>. It had been Molly's favourite book since college, 
+      and the longer she spent in these four walls, the more she felt she needed to be free.
+    </p>
+    <p>
+      She had spent the last ten years in this room, sitting under a poster with an Oscar Wilde quote proclaiming 
+      that "Work is the refuge of people who have nothing better to do". Although many considered her pioneering work, 
+      unraveling the secrets of the llama <ins>DNA</ins>, to be an outstanding achievement, Molly <i>did</i> think she had something better to do.
+    </p>
+    <p>Submitted by:</p>
+    <p>RAYMOND TOLENTINO</p>
+    <p>BSIT-1F</p>
+  </div>
+
+  <!-- Profile pic on the right -->
+  <img src="ff.jpg" alt="Profile Picture" class="profile-pic">
+</div>
+
+</body>
+</html>
